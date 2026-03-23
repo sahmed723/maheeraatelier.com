@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maheera Atelier | The Art of Heritage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-lowest": "#ffffff",
+          "on-surface": "#1c1c19",
+          "tertiary-fixed": "#ffdea5",
+          "background": "#fcf9f4",
+          "on-secondary": "#ffffff",
+          "secondary": "#4e6078",
+          "secondary-fixed-dim": "#b6c8e4",
+          "surface-container-highest": "#e5e2dd",
+          "on-secondary-container": "#52647c",
+          "primary-fixed-dim": "#ffb3ad",
+          "primary-fixed": "#ffdad6",
+          "on-tertiary-fixed": "#261900",
+          "on-error-container": "#93000a",
+          "surface-tint": "#aa3531",
+          "on-tertiary-container": "#d9b269",
+          "inverse-primary": "#ffb3ad",
+          "surface-container": "#f0ede8",
+          "on-background": "#1c1c19",
+          "outline-variant": "#dfbfbc",
+          "surface-container-high": "#ebe8e3",
+          "primary-container": "#8b1e1e",
+          "surface-dim": "#dcdad5",
+          "inverse-surface": "#31302d",
+          "tertiary": "#432f00",
+          "on-tertiary": "#ffffff",
+          "primary": "#6a020a",
+          "outline": "#8b716e",
+          "on-tertiary-fixed-variant": "#5d4201",
+          "on-primary-fixed-variant": "#891c1d",
+          "secondary-container": "#cfe1fe",
+          "surface-variant": "#e5e2dd",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-secondary-fixed": "#091c32",
+          "on-secondary-fixed-variant": "#36485f",
+          "on-primary-fixed": "#410003",
+          "tertiary-container": "#5f4402",
+          "surface-bright": "#fcf9f4",
+          "surface": "#fcf9f4",
+          "secondary-fixed": "#d3e4ff",
+          "tertiary-fixed-dim": "#e9c176",
+          "inverse-on-surface": "#f3f0eb",
+          "on-surface-variant": "#58413f",
+          "on-primary": "#ffffff",
+          "surface-container-low": "#f6f3ee",
+          "error": "#ba1a1a",
+          "on-primary-container": "#ff9d95"
+        },
+        fontFamily: {
+          "headline": ["Noto Serif"],
+          "body": ["Manrope"],
+          "label": ["Manrope"]
+        },
+        borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .text-shadow-subtle {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .custom-spacing-y {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  @media (min-width: 768px) {
+    .custom-spacing-y {
+      padding-top: 8.5rem;
+      padding-bottom: 8.5rem;
+    }
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-4 sm:px-8 md:px-12 py-4 md:py-6 bg-stone-50/80 dark:bg-stone-900/80 backdrop-blur-md">
+  <div class="text-lg sm:text-xl md:text-2xl font-serif tracking-widest uppercase text-red-950 dark:text-stone-100">
+    Maheera Atelier
+  </div>
+  <div class="hidden md:flex items-center gap-x-12">
+    <a class="font-serif tracking-tight text-lg text-red-900 dark:text-red-400 font-semibold border-b border-red-900" href="#">Atelier</a>
+    <a class="font-serif tracking-tight text-lg text-stone-600 dark:text-stone-400 hover:text-red-900 transition-colors duration-300" href="#">Collection</a>
+    <a class="font-serif tracking-tight text-lg text-stone-600 dark:text-stone-400 hover:text-red-900 transition-colors duration-300" href="#">Bespoke</a>
+    <a class="font-serif tracking-tight text-lg text-stone-600 dark:text-stone-400 hover:text-red-900 transition-colors duration-300" href="#">Heritage</a>
+  </div>
+  <button class="hidden sm:block px-6 md:px-8 py-2 bg-primary text-on-primary font-label text-sm tracking-widest uppercase active:scale-95 transition-all hover:bg-primary-container">
+    Inquiry
+  </button>
+  <!-- Mobile hamburger -->
+  <button id="menuToggle" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+    <span class="block w-6 h-0.5 bg-red-950"></span>
+    <span class="block w-6 h-0.5 bg-red-950"></span>
+    <span class="block w-6 h-0.5 bg-red-950"></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-surface flex flex-col items-center justify-center gap-8">
+  <button id="menuClose" class="absolute top-4 right-4 p-2 text-on-surface" aria-label="Close menu">
+    <span class="material-symbols-outlined text-3xl">close</span>
+  </button>
+  <a class="font-serif text-2xl text-red-900" href="#">Atelier</a>
+  <a class="font-serif text-2xl text-stone-600" href="#">Collection</a>
+  <a class="font-serif text-2xl text-stone-600" href="#">Bespoke</a>
+  <a class="font-serif text-2xl text-stone-600" href="#">Heritage</a>
+  <button class="mt-4 px-8 py-3 bg-primary text-on-primary font-label text-sm tracking-widest uppercase">
+    Inquiry
+  </button>
+</div>
+
+<main>
+  <!-- Hero Section -->
+  <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img alt="Cinematic Rug Interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo_bhN0zEx5MKrO11bu13gg0AZLsBEwv8QuKa7yH0cvMQ2cLHkt6axJBqIAbACcMqZgP_W6pRMfBVMOaehrRFOfw0ssiyPPXM6Nn1pzAs6T1AGXD9ok6sNih0S9Lcl7S5hwnlHPfOHmluw7O6i2Mjc6_IRtJbvfiw12wgFsXy_BWOjt379uFciMSJyJQHV1w-hcVHEMxSHuqrtgIMoPEXKjeJD6yuVQdtz9I9QK593b0ZJp0Xm-vUJ6I-EHkHnvdTF4EsVV2Mb_N8"/>
+      <div class="absolute inset-0 bg-on-background/30 md:bg-on-background/10"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 sm:px-6">
+      <span class="block font-label text-[10px] sm:text-xs tracking-[0.4em] sm:tracking-[0.5em] uppercase text-surface-container-lowest mb-4 sm:mb-6">Woven Legacy</span>
+      <h1 class="font-headline text-3xl sm:text-5xl md:text-7xl lg:text-8xl text-surface-container-lowest leading-tight tracking-tighter mb-6 sm:mb-8 max-w-5xl mx-auto">
+        The Poetry of <br/> <span class="italic">Hand-Knotted</span> Heritage
+      </h1>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 mt-8 sm:mt-12">
+        <button class="px-8 sm:px-10 py-3 sm:py-4 bg-primary text-on-primary font-label text-xs sm:text-sm tracking-widest uppercase hover:bg-primary-container transition-all">
+          Explore the Gallery
+        </button>
+        <button class="px-8 sm:px-10 py-3 sm:py-4 border border-surface-container-lowest/30 text-surface-container-lowest backdrop-blur-sm font-label text-xs sm:text-sm tracking-widest uppercase hover:bg-surface-container-lowest/10 transition-all">
+          View Heritage
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Legacy Section -->
+  <section class="custom-spacing-y bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center">
+      <div class="md:col-span-7 relative">
+        <img alt="Artisans weaving" class="w-full h-[300px] sm:h-[400px] md:h-[600px] object-cover grayscale-[30%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIZC-wnHBscUnN4LOd7S_WXSV8uFXMrnNMZRWFB8jbGXNnjk79lAplQxQMabW_SAd5oG-344Atvcslj2grxG-K7oDb1yIXxV0IwXQ8wfpgPa-FA-aOUWVzinXEhHzcQlmWmSrFRbvrVG0AhtyflFf6I8Cp7KQD93pB1FWwNkwBHiB-yfJxDiTFixYTNRejZXqzTyJ6drI_4EtrQJfQfOnDCVLH9NWYDGJhen0-eIOhBiltFILLbwRZDAcSZGId-8MhxuJJIW0RfEw"/>
+        <div class="absolute -bottom-8 -right-4 md:-bottom-12 md:-right-12 hidden lg:block w-52 xl:w-64 h-72 xl:h-80 bg-surface-container-low p-6 xl:p-8">
+          <p class="font-headline text-xl xl:text-2xl italic text-primary leading-snug">
+            "Every knot is a heartbeat of Kabul."
+          </p>
+        </div>
+      </div>
+      <div class="md:col-span-5 flex flex-col justify-center">
+        <span class="font-label text-sm tracking-widest uppercase text-on-surface-variant mb-3 md:mb-4">Our Origin</span>
+        <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl text-on-surface leading-tight mb-6 md:mb-8">Crafting Silence &amp; Sophistication</h2>
+        <div class="space-y-4 md:space-y-6 text-on-surface-variant leading-relaxed text-base md:text-lg font-body">
+          <p>
+            Maheera Atelier was born from a singular vision: to preserve the ancient artisanal techniques of Afghanistan while reimagining them for the world's most distinguished interiors.
+          </p>
+          <p>
+            Our rugs are not merely floor coverings; they are architectural anchors. Each piece takes months, sometimes years, to emerge from the loom—a testament to patience, heritage, and the pursuit of perfection.
+          </p>
+        </div>
+        <div class="mt-8 md:mt-12">
+          <a class="inline-flex items-center gap-4 text-tertiary font-label text-sm tracking-widest uppercase group" href="#">
+            Our Artisan Story
+            <span class="w-12 h-[1px] bg-tertiary group-hover:w-20 transition-all duration-500"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Creations (Triptych) -->
+  <section class="py-16 md:py-32 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-20 gap-6 md:gap-8">
+        <div class="max-w-2xl">
+          <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl text-on-surface mb-4 md:mb-6">Seasonal Objets</h2>
+          <p class="text-on-surface-variant text-base md:text-lg">A curated selection of our most intricate masterpieces, currently available for acquisition.</p>
+        </div>
+        <button class="font-label text-xs tracking-[0.2em] uppercase py-2 border-b border-primary text-primary">View Full Collection</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+        <!-- Card 1 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden aspect-[3/4] mb-6 md:mb-8">
+            <img alt="Rug Detail 1" class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZrs4Cg7q1hk55qlJ-z1AknKGxjM2a9tdc9yV7Q-scRK0MmStcpjqeW2JEesTl8ZOqry4yBD0nDe2ufSdJ2T-bIqcpT0ylUEUMbMhiUhP5duHOQzohPAfiwhbkSI3jno3O1cPluoXHlkJd1N3vDdTeu9Po8vTPa2fY9qj5bMr9do9ab9NKHkm-H4UBWx2bMYAfUoYlAPsbkRbFekWB6xTStAINVYc8vjw1wyK3JMBRjH_iarRaphyfLXNm8H1FM-7Lucvo4SKl0Ug"/>
+            <div class="absolute inset-0 bg-on-background/0 group-hover:bg-on-background/5 transition-all"></div>
+          </div>
+          <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant mb-2 block">Indigo Series • 1200 KPSI</span>
+          <h3 class="font-headline text-xl md:text-2xl text-on-surface">The Celestial Medallion</h3>
+          <p class="mt-3 md:mt-4 text-on-surface-variant font-light text-sm md:text-base">Natural vegetable dyes, hand-spun wool from high-altitude pastures.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="group cursor-pointer md:mt-16">
+          <div class="relative overflow-hidden aspect-[3/4] mb-6 md:mb-8">
+            <img alt="Rug Detail 2" class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvPnSmUclvFtncERMMfrCYFL5_VXG_J06BiPVVQ2RRAe7Oyzw5HC5BEg3Fr-2yLBNvZ56V_P9_fkRz5SvD5fFXMsAI8pgxxVybr8NtPVQt9QTb-UbMQkAVQ2lFdsZYVrxPiGXN-qxo1fxW3GiEsq0Z1Uy8BydlXVMfplRsDzTebS_w876rYBjY1MiMqFSFFvVGXZXdotn5yPUyP3Ds4s_MrJd5wHS9zxmLL4f45tAF34sHpKJKP6Dwpsrs0237vnBuw4KGroDLr3g"/>
+            <div class="absolute inset-0 bg-on-background/0 group-hover:bg-on-background/5 transition-all"></div>
+          </div>
+          <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant mb-2 block">Earth Tones • Silk &amp; Wool</span>
+          <h3 class="font-headline text-xl md:text-2xl text-on-surface">Madder Root Harmony</h3>
+          <p class="mt-3 md:mt-4 text-on-surface-variant font-light text-sm md:text-base">An asymmetrical study in organic pigments and historical motifs.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="group cursor-pointer sm:col-span-2 sm:max-w-[50%] sm:mx-auto md:col-span-1 md:max-w-none">
+          <div class="relative overflow-hidden aspect-[3/4] mb-6 md:mb-8">
+            <img alt="Rug Detail 3" class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbgQh9PIxDn7_5v_9qCxHMKYhufy5HTCbS-B98roXGU1aDSJ8PV17Zd9hCgEtiEYpNWBnBhZwz5Ox5OtjyrVSJgFWC6SaXrOR2OG4Z06XPyiRwhgPjW5aJ37Ws6h44lQjXQapAWFbereUHw6tKMA85XkRUCGi-srAuOp18Ot7Kh4BVevWd4lAB4dhHVpN5HX4WqqvcTn61VpI_568V2UKQS2rt29ljKGzniHkHe9DhZZzpecfi0rSYMGY0BVczgYOHD9RbI9-2nvM"/>
+            <div class="absolute inset-0 bg-on-background/0 group-hover:bg-on-background/5 transition-all"></div>
+          </div>
+          <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant mb-2 block">Heritage Gold • Reserve Collection</span>
+          <h3 class="font-headline text-xl md:text-2xl text-on-surface">The Sultan's Whisper</h3>
+          <p class="mt-3 md:mt-4 text-on-surface-variant font-light text-sm md:text-base">A rare recreation of a 17th-century palace fragment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bespoke Journey CTA -->
+  <section class="relative bg-surface py-20 md:py-40 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-12 relative z-10 text-center">
+      <h2 class="font-headline text-3xl sm:text-5xl md:text-7xl text-primary mb-8 md:mb-12">The Bespoke Journey</h2>
+      <p class="text-base sm:text-lg md:text-xl text-on-surface-variant font-body mb-10 md:mb-16 leading-relaxed">
+        Collaborate with our head curators to design a unique heirloom. From selecting the dye source to the final knot, your vision becomes a woven reality.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12">
+        <div class="flex flex-col items-center">
+          <span class="font-headline text-3xl md:text-4xl text-tertiary mb-2">01</span>
+          <span class="font-label text-[10px] tracking-[0.2em] uppercase">Consultation</span>
+        </div>
+        <div class="h-[1px] w-12 bg-outline-variant/30 hidden sm:block"></div>
+        <div class="flex flex-col items-center">
+          <span class="font-headline text-3xl md:text-4xl text-tertiary mb-2">02</span>
+          <span class="font-label text-[10px] tracking-[0.2em] uppercase">Design Sketch</span>
+        </div>
+        <div class="h-[1px] w-12 bg-outline-variant/30 hidden sm:block"></div>
+        <div class="flex flex-col items-center">
+          <span class="font-headline text-3xl md:text-4xl text-tertiary mb-2">03</span>
+          <span class="font-label text-[10px] tracking-[0.2em] uppercase">Master Weaving</span>
+        </div>
+      </div>
+      <button class="mt-12 md:mt-20 px-10 sm:px-16 py-4 sm:py-5 bg-on-surface text-surface-container-lowest font-label text-xs sm:text-sm tracking-widest uppercase hover:bg-primary transition-all">
+        Begin Your Commission
+      </button>
+    </div>
+    <!-- Abstract background pattern element -->
+    <div class="absolute top-0 right-0 w-1/3 h-full opacity-5 pointer-events-none hidden md:block">
+      <img alt="Rug texture pattern" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP0BLr_Tg3RO9oDWqA778wFDvFj84_TXPC5xZ5bKA24gJ_aXC0l7XmopkB_umkUBbjY4t3MVQRpwrPvm0JswEOGaCXg2VO2a2MhA5Og3rJEjGohrMNP7-ykos0JhSbiF25rkgIp9NscEdCpMvooVc-JKDrDHWpSPcnWl2nNZ370WLx9lOhHTw9UU1eqPpkmz-JqmZoFk5ZISQZZeEOqHFLxOuj2VRSQXZn6Kg1tmwzMS_szj4qlkYrdDEOCsh6wmYm_RfypexSReE"/>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 md:py-20 px-4 sm:px-8 md:px-12 bg-stone-100 dark:bg-stone-950">
+  <div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto w-full gap-8">
+    <div class="text-center md:text-left">
+      <div class="text-xl font-serif text-red-950 dark:text-stone-200">Maheera Atelier</div>
+      <p class="text-stone-500 font-sans uppercase tracking-widest text-[10px] mt-4 max-w-xs leading-loose">
+        Curating the world's most exquisite hand-knotted artifacts for global heritage collectors.
+      </p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6 sm:gap-8">
+      <a class="text-stone-500 font-sans uppercase tracking-widest text-[10px] hover:underline decoration-red-900 underline-offset-4 transition-opacity" href="#">Privacy</a>
+      <a class="text-stone-500 font-sans uppercase tracking-widest text-[10px] hover:underline decoration-red-900 underline-offset-4 transition-opacity" href="#">Terms</a>
+      <a class="text-stone-500 font-sans uppercase tracking-widest text-[10px] hover:underline decoration-red-900 underline-offset-4 transition-opacity" href="#">Artisan Credits</a>
+      <a class="text-stone-500 font-sans uppercase tracking-widest text-[10px] hover:underline decoration-red-900 underline-offset-4 transition-opacity" href="#">Sustainability</a>
+    </div>
+    <div class="text-stone-500 font-sans uppercase tracking-widest text-[10px] text-center md:text-right">
+      &copy; 2024 Maheera Atelier. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  menuClose.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  // Close menu when clicking a link
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
